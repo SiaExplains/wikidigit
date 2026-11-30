@@ -624,5 +624,13 @@
     "palette": "sand",
     "composition": "top-down-map",
     "subject": "Top-down map of Southeast Asia: pins on Thailand, Malaysia, Singapore and Indonesia, a queue of server racks stopped at a striped barrier on the shipping route"
+  },
+  {
+    "slug": "riverlane-140m-series-d-nvidia-amd-quantum",
+    "date": "2026-11-30",
+    "image": "/images/articles/riverlane-140m-series-d-nvidia-amd-quantum.png",
+    "palette": "arctic",
+    "composition": "cross-section",
+    "subject": "Cutaway of a quantum computer cryostat with stacked cold stages and a qubit chip, fed by cables from two rival chip packages"
   }
 ]
