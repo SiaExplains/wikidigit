@@ -632,5 +632,13 @@
     "palette": "arctic",
     "composition": "cross-section",
     "subject": "Cutaway of a quantum computer cryostat with stacked cold stages and a qubit chip, fed by cables from two rival chip packages"
+  },
+  {
+    "slug": "anthropic-delays-next-model-stock-up-16-percent",
+    "date": "2026-12-01",
+    "image": "/images/articles/anthropic-delays-next-model-stock-up-16-percent.png",
+    "palette": "ember",
+    "composition": "isometric-diorama",
+    "subject": "Isometric reactor core with glowing fuel cells, white control rods lowered and one amber rod mid-descent"
   }
 ]
