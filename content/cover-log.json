@@ -640,5 +640,13 @@
     "palette": "ember",
     "composition": "isometric-diorama",
     "subject": "Isometric reactor core with glowing fuel cells, white control rods lowered and one amber rod mid-descent"
+  },
+  {
+    "slug": "apple-openai-481-trade-secrets-tip-of-iceberg",
+    "date": "2026-12-02",
+    "image": "/images/articles/apple-openai-481-trade-secrets-tip-of-iceberg.png",
+    "palette": "teal-noir",
+    "composition": "collage-grid",
+    "subject": "Mosaic of teal confidential file tiles with one empty dashed slot and a coral file lifted out, trailing cloned copies"
   }
 ]
