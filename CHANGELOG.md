@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.2 — 2026-12-06
+
+### Changed
+- Cover records moved from one shared `content/cover-log.json` to one file per post in `content/covers/<slug>.json`. Two daily-post PRs open at the same time used to conflict because both appended to the same array; now each PR adds only its own file. Covers on the same date keep their order through a `seq` field. `scripts/cover-style.mjs` reads the folder, and its check of open post PRs reads only the cover files each branch added.
+
 ## 0.9.1 — 2026-10-27
 
 ### Changed

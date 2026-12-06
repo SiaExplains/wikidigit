@@ -8,7 +8,8 @@
 //   node scripts/cover-style.mjs --check <slug>       fail if the cover repeats a recent palette/composition
 //   node scripts/cover-style.mjs --analyze            measure hue/lightness of the last covers with headless Chrome
 //
-// Data: scripts/cover-template/styles.json (menu) and content/cover-log.json (what each post used).
+// Data: scripts/cover-template/styles.json (menu) and content/covers/<slug>.json (what each post used).
+// One file per post, so two open post PRs never edit the same file and never conflict.
 // The suggestion and --record also count covers in open post/* branches (run `git fetch` first).
 import fs from "node:fs";
 import os from "node:os";
@@ -18,7 +19,7 @@ import { pathToFileURL } from "node:url";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const STYLES = path.join(ROOT, "scripts/cover-template/styles.json");
-const LOG = path.join(ROOT, "content/cover-log.json");
+const COVERS = path.join(ROOT, "content/covers");
 const ARTICLES = path.join(ROOT, "content/articles");
 
 const PALETTE_WINDOW = 4; // a palette may not repeat within the previous 4 covers
@@ -35,10 +36,18 @@ function drawn(log) {
   return log.filter((e) => !e.supplied);
 }
 
+// Covers are ordered by date; covers on the same date by `seq` (0 for the first that day).
+function byDate(a, b) {
+  return a.date.localeCompare(b.date) || (a.seq ?? 0) - (b.seq ?? 0);
+}
+
 function readLog() {
-  if (!fs.existsSync(LOG)) return [];
-  const log = JSON.parse(fs.readFileSync(LOG, "utf8"));
-  return log.sort((a, b) => a.date.localeCompare(b.date));
+  if (!fs.existsSync(COVERS)) return [];
+  return fs
+    .readdirSync(COVERS)
+    .filter((f) => f.endsWith(".json"))
+    .map((f) => JSON.parse(fs.readFileSync(path.join(COVERS, f), "utf8")))
+    .sort(byDate);
 }
 
 // Covers recorded on post/* branches that aren't merged into main yet. Each daily run branches
@@ -59,13 +68,21 @@ function pendingEntries(log) {
   const out = [];
   for (const ref of refs) {
     if (ref === `origin/${current}`) continue;
-    let branchLog;
+    let files = [];
     try {
-      branchLog = JSON.parse(git("show", `${ref}:content/cover-log.json`));
+      // Only the cover files the branch added, not the whole folder it inherited from main.
+      files = git("diff", "--name-only", "--diff-filter=AM", `origin/main...${ref}`, "--", "content/covers").split("\n").filter((f) => f.endsWith(".json"));
     } catch {
       continue;
     }
-    for (const e of branchLog) {
+    for (const f of files) {
+      if (seen.has(path.basename(f, ".json"))) continue;
+      let e;
+      try {
+        e = JSON.parse(git("show", `${ref}:${f}`));
+      } catch {
+        continue;
+      }
       if (seen.has(e.slug)) continue;
       seen.add(e.slug);
       out.push({ ...e, pending: ref });
@@ -75,12 +92,12 @@ function pendingEntries(log) {
 }
 
 function withPending(log) {
-  return [...log, ...pendingEntries(log)].sort((a, b) => a.date.localeCompare(b.date));
+  return [...log, ...pendingEntries(log)].sort(byDate);
 }
 
-function writeLog(log) {
-  log.sort((a, b) => a.date.localeCompare(b.date));
-  fs.writeFileSync(LOG, JSON.stringify(log, null, 2) + "\n");
+function writeEntry(entry) {
+  fs.mkdirSync(COVERS, { recursive: true });
+  fs.writeFileSync(path.join(COVERS, `${entry.slug}.json`), JSON.stringify(entry, null, 2) + "\n");
 }
 
 function readFrontmatter(slug) {
@@ -167,24 +184,26 @@ function record(args) {
   if (!fm) fail(`No article content/articles/${slug}.mdx`);
   if (!args.supplied && (!args.palette || !args.composition)) fail("--record needs --palette and --composition, or --supplied");
   const existing = readLog();
+  const previous = existing.find((e) => e.slug === slug);
   const log = existing.filter((e) => e.slug !== slug);
-  const entry = args.supplied
-    ? { slug, date: fm.date, image: fm.image, palette: "supplied", composition: "supplied", supplied: true, subject: args.subject || "" }
-    : { slug, date: fm.date, image: fm.image, palette: args.palette, composition: args.composition, subject: args.subject || "" };
   // Covers waiting in other PRs were drawn before this one, so they count as previous covers.
-  const prior = [...log, ...pendingEntries(existing)].sort((a, b) => a.date.localeCompare(b.date));
-  const problems = violations([...prior, entry], entry);
+  const prior = [...log, ...pendingEntries(existing)].sort(byDate);
+  // Re-recording a slug keeps its seq, so same-day ordering doesn't shift.
+  const seq = previous?.seq ?? prior.filter((e) => e.date === fm.date).length;
+  const base = { slug, date: fm.date, seq, image: fm.image };
+  const entry = args.supplied
+    ? { ...base, palette: "supplied", composition: "supplied", supplied: true, subject: args.subject || "" }
+    : { ...base, palette: args.palette, composition: args.composition, subject: args.subject || "" };
+  const problems = violations([...prior, entry].sort(byDate), entry);
   if (problems.length) fail(`Not recorded:\n  - ${problems.join("\n  - ")}`);
-  // Re-recording a slug replaces its entry in place, so same-day ordering doesn't shift.
-  const at = existing.findIndex((e) => e.slug === slug);
-  writeLog(at === -1 ? [...log, entry] : existing.map((e, i) => (i === at ? entry : e)));
+  writeEntry(entry);
   console.log(`Recorded ${slug}: ${entry.palette} + ${entry.composition}`);
 }
 
 function check(slug) {
   const log = readLog();
   const entry = log.find((e) => e.slug === slug);
-  if (!entry) fail(`${slug} has no entry in content/cover-log.json. Run --record first.`);
+  if (!entry) fail(`${slug} has no content/covers/${slug}.json. Run --record first.`);
   const fm = readFrontmatter(slug);
   if (!fm) fail(`No article content/articles/${slug}.mdx`);
   const problems = violations(log, entry);

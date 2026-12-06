@@ -131,7 +131,7 @@ Scaffold **directly in the repo root** — do not nest in a subfolder.
 /content
   /articles/*.mdx            ← All articles (see frontmatter schema §6)
   topic-weights.json         ← Target share of posts per category (drives the daily post)
-  cover-log.json             ← Palette/composition each cover used (append-only, by date)
+  covers/<slug>.json         ← Palette/composition each cover used (one file per post)
 
 /scripts
   pick-topic.mjs             ← Picks the most under-covered category for the next post
@@ -436,8 +436,8 @@ Layout: top leaderboard ad, then the two-column grid. `<article className="max-w
 - **Daily post:** a Claude desktop scheduled task (`wikidigit-daily-post`, 10:00) follows `docs/daily-post-playbook.md`. It picks the topic with `node scripts/pick-topic.mjs --pending "<categories of open post PRs>"`, researches Reddit/X, writes the MDX (random author from `lib/authors.ts`), draws the cover, does the SEO/AEO pass, opens a `post/<slug>` PR and sends a push notification. It never merges.
 - **On-demand post:** the `/wikidigit-post-author` Claude Code skill does the same for a subject, topics, title and author that Sia gives it.
 - **Covers** are drawn as HTML/SVG from `scripts/cover-template/template.html` and rendered with `node scripts/render-cover.mjs <design.html> public/images/articles/<slug>.png` (1216×521, 21:9 to match the hero). No text or logos; keep the subject in x 236–980 because cards crop to 16:9. No image-generation models.
-- **Cover variety:** `node scripts/cover-style.mjs` suggests a palette and composition from `scripts/cover-template/styles.json`, `--record` logs the choice in `content/cover-log.json`, `--check <slug>` validates it and `--analyze` measures the PNGs. Rules: no palette from the previous 4 covers, no composition from the previous 3, at least one light palette in every 4.
-- **Merge conflicts in `cover-log.json`:** two open post PRs both append to it. Resolve by keeping both entries in date order, then re-run `node scripts/cover-style.mjs --check <slug>`.
+- **Cover variety:** `node scripts/cover-style.mjs` suggests a palette and composition from `scripts/cover-template/styles.json`, `--record` writes the choice to `content/covers/<slug>.json`, `--check <slug>` validates it and `--analyze` measures the PNGs. Rules: no palette from the previous 4 covers, no composition from the previous 3, at least one light palette in every 4.
+- **One cover file per post:** each post's cover record is its own file, so two open post PRs never touch the same file and don't conflict. Covers on the same date are ordered by `seq`.
 
 ---
 
