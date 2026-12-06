@@ -672,5 +672,13 @@
     "palette": "oxblood",
     "composition": "bauhaus-geometric",
     "subject": "Gold-and-cream star circling a large black disc with a gold rim, its looping path drawn as a chain of coral half-rings, plus a small black hole with a white-dwarf dot"
+  },
+  {
+    "slug": "tsmc-arizona-fifth-fab-265-billion-not-365",
+    "date": "2026-12-06",
+    "image": "/images/articles/tsmc-arizona-fifth-fab-265-billion-not-365.png",
+    "palette": "blueprint",
+    "composition": "blueprint-linework",
+    "subject": "Blueprint line drawing of a chip fab beside a stack of three wafers, with a dashed yellow ghost wafer lifted above the stack"
   }
 ]
