@@ -1,0 +1,68 @@
+---
+title: "OpenAI and Anthropic's AI Found Holes in Internet Encryption. They Won't Say Which."
+slug: "openai-anthropic-ai-encryption-flaws-wont-say-which"
+date: "2026-12-07"
+author: "Siavash Ghanbari"
+authorSlug: "siavash-ghanbari"
+category: "AI"
+tags: ["openai", "anthropic", "cybersecurity", "post-quantum-cryptography", "encryption", "ai-safety", "research"]
+description: "OpenAI and Anthropic say unreleased AI models found weaknesses in the math behind internet encryption. They told Washington but won't name the algorithms."
+coverImage: "/images/articles/openai-anthropic-ai-encryption-flaws-wont-say-which.png"
+featured: false
+draft: false
+faq:
+  - question: "What did OpenAI and Anthropic's AI models find in encryption?"
+    answer: "In a joint statement on December 5, 2026, the two companies said researchers testing unreleased models separately found weaknesses in some of the cryptography that protects the internet. They said the weaknesses are in the underlying mathematics and have always existed. They did not say which algorithms are affected."
+  - question: "Is my data at risk from the AI-found encryption flaws?"
+    answer: "The companies say the findings \"aren't an immediate threat to the public\" and do not affect NIST's post-quantum standards. Mozilla, writing separately, described an \"immediate but narrow threat\" to high-value targets from well-resourced state actors."
+  - question: "Is P-256 broken?"
+    answer: "No primary source has said so. Chrome and Edge both plan to stop trusting certificate authorities with ECDSA P-256 keys on March 15, 2027, but their posts cite the growing urgency of moving to post-quantum cryptography, not a break. Bruce Schneier wrote that a source told him P-256 had been broken, without details."
+  - question: "What are OpenAI and Anthropic doing about the encryption weaknesses?"
+    answer: "They reported the weaknesses to the US government, restricted access to the findings, are not publishing their methods or discovery timelines, and are adding safeguards so their models won't help build attacks on widely used cryptography. Both are moving their own post-quantum migration up to the first half of 2027."
+---
+
+OpenAI and Anthropic said on Saturday, December 5, that AI models they were testing before release found weaknesses in some of the cryptography that protects the internet, and that the flaws sit in the underlying mathematics rather than in any one piece of software. Neither company will say which algorithms are affected. The [joint statement](https://www.anthropic.com/news/joint-statement-cryptography), posted on both companies' sites, says researchers at each lab found the problems separately "in recent months," reported them to the US government, and are now pulling their own move to post-quantum cryptography forward to the first half of 2027.
+
+## What the Statement Says, and What It Leaves Out
+
+The statement says: "The weaknesses are in the underlying mathematics and have always existed." The companies add that the findings "do not affect NIST's post-quantum standards and they aren't an immediate threat to the public."
+
+Most of the rest covers what they're holding back. "We have restricted access to these findings, tightened security around our most capable models, and are not publishing our methods or exact discovery timelines," the statement reads. Both labs say they are adding safeguards to their commercial and internal models "to prevent them from helping to develop new attacks on widely used cryptography." They say they have been working with the government on "what to disclose and when."
+
+The statement also separates these findings from Anthropic's lattice cryptography papers, which [Decrypt reported](https://decrypt.co/384652/ai-found-cryptography-weaknesses-not-an-immediate-threat-say-anthropic-and-openai) came out earlier the same week and described a theoretical attack on the math behind two of NIST's post-quantum standards. The new weaknesses, the companies say, "are also unrelated."
+
+Anthropic had already been talking about model security. Days earlier, Dario Amodei said the company had [delayed pretraining of its next model by six weeks](/article/anthropic-delays-next-model-stock-up-16-percent), mainly to improve the security around its model weights.
+
+## A Week of Warnings From the NSA, NIST and the Browsers
+
+The statement capped a week of moves by US agencies and browser makers. On December 2, the NSA put out an advisory urging an immediate transition to post-quantum cryptography, which the joint statement and Microsoft both cite.
+
+On December 3, [NIST said](https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security) it had assessed "the recent research results reported by Anthropic" and "remains confident in the security of our post-quantum cryptography standards." It also said it will "soon release a revised and more aggressive deprecation timeline" for today's quantum-vulnerable encryption.
+
+[Google's Chrome security team wrote](https://blog.google/security/keeping-https-connections-safe-in-chrome/) that "as of March 15, 2027, Chrome intends to stop trusting Certification Authority (CA) keys using ECDSA P-256." After that date, Chrome will show a full-page warning on sites whose certificates chain to a P-256 CA. A day later, [Microsoft said Edge](https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/) will do the same by the same date, saying recent developments, including the NSA advisory, make it clear that moving the web to post-quantum cryptography "has become more urgent."
+
+Neither browser post says P-256 is broken. [SecurityWeek reported](https://www.securityweek.com/openai-anthropic-confirm-cryptographic-flaws-as-browsers-move-away-from-p-256/) that Bruce Schneier said a reliable source had told him P-256 had been "broken," though he didn't know the details. SecurityWeek also quoted Mozilla describing "an immediate but narrow threat" to high-value targets from well-resourced state actors, and reported that Cloudflare moved its own post-quantum deadline from 2029 to the end of 2027.
+
+## Why "We Won't Say Which" Is Making People Angry
+
+Without the names, people outside the labs are left guessing. Decrypt noted that Bitcoin and Ethereum both rely on elliptic curve cryptography, and that a Financial Times report said the AI-linked discoveries did not break RSA-2048. The joint statement says nothing either way.
+
+Ethereum co-founder Vitalik Buterin called the approach a "toxic social game" and said researchers should "at least just come out and say which algos are affected and by how much," according to Decrypt.
+
+The companies' answer to critics of the research itself is to cite Turing Award-winning cryptographer Shafi Goldwasser, who wrote in Fortune that week that slowing legitimate research won't stop adversaries from making similar discoveries.
+
+## The NSA May Want a Say Over AI Math Research
+
+SecurityWeek, citing a Reuters report based on unnamed sources, said the NSA is weighing restrictions on AI-assisted cryptography research, including mandatory security clearances and early access to significant discoveries. It also reported that Google, OpenAI and Anthropic have already suspended AI-powered cryptography research at the NSA's request. None of the companies has confirmed that publicly, and the joint statement doesn't mention it.
+
+The deadline that is on the record is March 15, 2027. If you run a website, check whether your certificate chains to a CA with a P-256 key before then, or Chrome and Edge visitors will hit a warning page. If you run infrastructure, the two labs that found the problem are giving themselves until mid-2027, and NIST says a tighter timeline for everyone else is on the way. Quantum computing, the original reason for the post-quantum switch, is still drawing money too: [Riverlane raised $140 million to fix quantum computing errors](/article/riverlane-140m-series-d-nvidia-amd-quantum).
+
+## Sources
+
+- [Anthropic: Joint statement from Anthropic and OpenAI on recent advances in cryptography](https://www.anthropic.com/news/joint-statement-cryptography)
+- [OpenAI: Joint statement on recent advances in cryptography](https://openai.com/index/joint-statement-recent-advances-cryptography/)
+- [NIST: Statement on implications of recent research for cryptographic security](https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security)
+- [Google: Keeping HTTPS connections safe in Chrome](https://blog.google/security/keeping-https-connections-safe-in-chrome/)
+- [Microsoft Edge: Post-quantum certificate changes coming to Microsoft Edge](https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/)
+- [SecurityWeek: OpenAI, Anthropic confirm cryptographic flaws as browsers move away from P-256](https://www.securityweek.com/openai-anthropic-confirm-cryptographic-flaws-as-browsers-move-away-from-p-256/)
+- [Decrypt: AI-found cryptography weaknesses not an "immediate threat," say Anthropic and OpenAI](https://decrypt.co/384652/ai-found-cryptography-weaknesses-not-an-immediate-threat-say-anthropic-and-openai)
