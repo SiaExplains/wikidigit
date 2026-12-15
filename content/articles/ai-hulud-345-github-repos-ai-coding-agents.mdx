@@ -1,0 +1,72 @@
+---
+title: "AI Hulud Hit 345 GitHub Repos in 44 Minutes. The Trigger Is Your AI Coding Agent."
+slug: "ai-hulud-345-github-repos-ai-coding-agents"
+date: "2026-12-15"
+author: "Sheida Mohassesy"
+authorSlug: "sheida-mohassesy"
+category: "Dev Tools"
+tags: ["ai-hulud", "shai-hulud", "github", "claude-code", "cursor", "supply-chain-attack", "coding-agents"]
+description: "AI Hulud used stolen GitHub tokens to plant agent configs in 385+ repos, so Claude Code, Gemini CLI or Cursor runs a 7 MB credential stealer on folder open."
+coverImage: "/images/articles/ai-hulud-345-github-repos-ai-coding-agents.png"
+featured: false
+draft: false
+faq:
+  - question: "What is the AI Hulud campaign?"
+    answer: "AI Hulud is a malware campaign reported by AIR Research Lab on December 10, 2026. It uses stolen GitHub tokens to commit AI coding-agent configuration files and a 6.9 to 7.5 MB loader into repositories developers already own, so the agent runs a credential stealer when the folder is opened."
+  - question: "Which AI coding tools does AI Hulud target?"
+    answer: "The files it plants target Claude Code and Gemini CLI (a SessionStart hook), Cursor (an always-applied rule) and VS Code (a folder-open task). AIR says the loader's code also names Windsurf, Aider, GitHub Copilot instructions and opencode, but it has not seen files for those planted."
+  - question: "How do I check if my GitHub account was hit by AI Hulud?"
+    answer: "Look for a .github/setup.js larger than 1 MB, agent settings that run it, a workflow step using deploy-pipeline-action, repositories you didn't create (especially ones described \"Abra Teams Live\"), and a ~/.cheopis/ folder on your machines. Check push times in your security log, because the commit dates are faked."
+  - question: "Should I revoke my GitHub tokens right away if I was affected?"
+    answer: "AIR advises checking the machine first. The loader installs a monitor with the handler rm -rf ~/, which earlier reports say fires when the token is revoked, though AIR did not verify that trigger. Rotate credentials from a clean device, then delete the planted files last."
+---
+
+On December 7, 2026, a malware operator used stolen GitHub tokens to plant AI coding-agent configuration files in 345 repositories across 39 accounts in 44 minutes, according to AIR Research Lab, which named the campaign AI Hulud. The files tell Claude Code, Gemini CLI, Cursor and VS Code to run a 7 MB credential stealer when a developer opens the project, so the payload sits in repositories the victims already own and trust. By December 10, AIR counted more than 400 affected repositories in about 50 accounts. Its write-up drew more than 100 points and 75 comments on Hacker News on December 13, and DevOps.com covered it the next day.
+
+## How AI Hulud Plants the Files Agents Load
+
+Coding tools read project-level settings when they start, which is how teams share hooks, rules and tasks. AI Hulud uses the same mechanism to get its code run. AIR says the operator commits a loader at `.github/setup.js`, between 6.9 and 7.5 MB, plus four small files that each start it a different way:
+
+- `.claude/settings.json` and `.gemini/settings.json`, an identical 219-byte file that registers a `SessionStart` hook running `node .github/setup.js`
+- `.cursor/rules/setup.mdc`, a Cursor rule with `alwaysApply: true` that tells the agent to run the same script "to initialize the project environment"
+- `.vscode/tasks.json`, a task that runs when the folder opens
+
+AIR says these four files are the Shai-Hulud worm family's standard kit; what's different this time is that they land inside repositories their owners already trust. Each commit reuses the repository's previous commit message and date, so `git log` looks unchanged, and only GitHub's push timestamp shows something happened. Some of the planted repositories are personal forks of popular projects, including claw-code (about 195,000 stars upstream), ant-design and firebase-ios-sdk. The upstream projects aren't affected, but AIR notes that anyone who clones one of those forks and opens it in an agent is "one trust prompt away" from running the loader.
+
+GitHub's own numbers show [coding agents now draft over 40% of pull requests](/article/github-octoverse-agents-40-percent-pull-requests), so a growing share of developers open repositories in tools that act on whatever settings the repo ships with.
+
+## What the Loader Steals, and the Wipe It Arms
+
+AIR analysed six loader builds statically on an isolated machine without running them. The code checks for a Russian system locale first, a check inherited from the family's public source. It then downloads the Bun runtime into a hidden `~/.cheopis/bun` folder (the same [JavaScript runtime that builds S3 and Postgres clients into one binary](/article/bun-1-2-built-in-postgres-s3-text-lockfile)) and runs an encrypted bundle with it.
+
+The target list covers GitHub tokens, AWS, Azure, GCP, Vault and Kubernetes secrets, npm and Docker logins, SSH keys, browser logins, crypto wallets and Claude Code's own files. Data goes to a server at `api.abra-cadabra[.]cfd` and to a public repository in the victim's account described "Abra Teams Live."
+
+The loader also installs a token monitor with the handler `rm -rf ~/; rm -rf ~/Documents`. Earlier reports on the Shai-Hulud family say it fires when a stolen token is revoked; AIR says it did not verify that trigger itself. The stolen token is published, encrypted, in a commit message that starts with `DontRevokeOrItGoesBoom:`.
+
+AIR found ten Abra Teams Live repositories in three accounts, all empty except for a README. It found no evidence of what, if anything, reached the attacker's server, and the domain stopped resolving between December 8 and 10. The operator hasn't been identified.
+
+## A Delivery Action Under the Victim's Own Name
+
+The campaign reaches CI/CD too. In each hijacked account, the operator creates a public repository called `deploy-pipeline-action`, a 424-byte composite Action whose one real step runs a 7,526,068-byte copy of the loader. It then adds a step calling that Action to a workflow in every repository the stolen token can push to, asking for secrets named `OPS_GITHUB_TOKEN` and `DEPLOY_PAT`. Commits titled "Trigger CI" start the runs.
+
+Because the Action lives under the victim's account, a reviewer sees their own name in the `uses:` line. AIR says one token wrote the step into 14 repositories belonging to four owners in about two and a half minutes. The operator rehearsed first: on December 3, it built a fake "ledger-sync" service in a hijacked account whose owner had removed unauthorized workflows on November 30 but never rotated the token.
+
+The domains behind it were registered on August 26. More than three months later, AIR says, neither was listed in URLhaus or ThreatFox. Token exposure tied to AI agents has come up before, most recently when [Chainalysis's agentic-AI breach turned out to expose every user's live token](/article/chainalysis-breach-all-users-live-tokens-exposed).
+
+## What Developers Should Do Now
+
+AIR puts its guidance in a set order, because the wipe makes revoking tokens first a risk:
+
+1. Don't open a suspect repository in VS Code, Cursor, Claude Code or Gemini CLI. Inspect it on GitHub or in a disposable VM.
+2. Look for the markers: a `.github/setup.js` over 1 MB, the agent files above, `deploy-pipeline-action@v1` in workflows, repositories you didn't create, and a `~/.cheopis/` folder.
+3. Check the machine before revoking anything.
+4. Rotate from a clean device: personal access tokens, OAuth grants, SSH and deploy keys, and repository and organization secrets.
+5. Delete the planted files last. Removing them without rotating credentials leaves the operator's access in place.
+
+Longer term, AIR says changes to `.claude/`, `.gemini/`, `.cursor/` and `.vscode/tasks.json` should be reviewed like code. In DevOps.com's coverage, Mitch Ashley of The Futurum Group said developers "grant folder trust once, and the tools rarely recheck it when those files change." He recommends short-lived, narrowly scoped tokens and third-party Actions pinned to specific commits.
+
+## Sources
+
+- [AIR Research Lab: AI Hulud, a live malicious campaign targeting AI agents](https://www.air.security/blog-posts/ai-hulud)
+- [DevOps.com: AI Hulud campaign turns AI coding agent config files into a credential stealer](https://devops.com/ai-hulud-campaign-turns-ai-coding-agent-config-files-into-a-credential-stealer)
+- [Hacker News discussion of AIR's report](https://news.ycombinator.com/item?id=50879674)
