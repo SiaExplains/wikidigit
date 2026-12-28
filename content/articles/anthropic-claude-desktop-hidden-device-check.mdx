@@ -1,0 +1,74 @@
+---
+title: "Anthropic Hid a Device Check in Claude Desktop. Developers Opened It Up, and Now It's Off."
+slug: "anthropic-claude-desktop-hidden-device-check"
+date: "2026-12-28"
+author: "Siavash Ghanbari"
+authorSlug: "siavash-ghanbari"
+category: "AI"
+tags: ["anthropic", "claude", "claude-desktop", "privacy", "cybersecurity", "developer-tools"]
+description: "Anthropic turned off a hidden device check in Claude Desktop after developers decrypted it. In a lab test it built a 136-field report on a Windows computer."
+coverImage: "/images/articles/anthropic-claude-desktop-hidden-device-check.png"
+disclosure: "This article was drafted with the help of Claude, an AI model made by Anthropic, the company it covers."
+featured: false
+draft: false
+faq:
+  - question: "What is Umber Finch in Claude Desktop?"
+    answer: "Umber Finch is the code name of an encrypted device check that shipped inside Anthropic's Claude Desktop app. A key sent by Anthropic's server unlocked it after sign-in. An Anthropic employee said on December 27, 2026 that it was a test on some accounts to catch account farms and people reselling Claude access, and that it has been turned off."
+  - question: "Did Umber Finch read Claude chats or record keystrokes?"
+    answer: "Anthropic's Addy Osmani said the test didn't read chats, and the developers who took it apart found no query for chat text, though they couldn't decode every command. The check counted key presses and mouse events for five seconds without recording which keys were pressed."
+  - question: "What data could the Claude Desktop device check collect?"
+    answer: "In an offline Windows test it made 153 system queries and built a 136-field report. It covered machine IDs, security chip keys, Microsoft Defender and BitLocker status, loaded modules, user names, network interfaces and listening ports. That shows what the code can ask for, and Anthropic hasn't said what it collected from real users."
+  - question: "How do I check whether my copy of Claude Desktop has Umber Finch?"
+    answer: "Look for a file called umber-finch.bin in the app's resources. The tech site Sulat found it in version 20.3155.1 for Mac, Windows and Linux, but not in 19.39161.8, a patch uploaded on December 28, 2026. Having the file doesn't mean the check ran, because it needs a key from Anthropic's server."
+---
+
+Anthropic has turned off a hidden device check in its Claude Desktop app after outside developers decrypted it and published what it can look at. The module, code-named Umber Finch, made 153 system queries and built a 136-field report when the developers ran it offline on a Windows machine. On Sunday, December 27, Addy Osmani, who works on Claude Code at Anthropic, [confirmed on X](https://x.com/addyosmani/status/2137276318526148657) that it was "a test on some Claude Desktop accounts to help us catch account farms and people who resell access to Claude."
+
+## The Key Came From Anthropic's Server
+
+The teardown comes from LiteLoaderCC, an unofficial project that makes a plugin tool for Claude Desktop. Its [report](https://github.com/LiteLoaderCC/claude-risk-control-report/blob/main/README.en.md) describes an encrypted file, `umber-finch.bin`, sitting in the app's resources folder. The file couldn't be read on its own. After sign-in, Anthropic's server could send a key along with a list of checks to run, and the app would unlock the file and run the program inside.
+
+On December 25 the developers recorded that exchange on a signed-in Windows machine. The server asked for 26 checks. They then used the captured key to open the file and ran its contents in a separate test process.
+
+SecurityOnline [reports](https://securityonline.info/claude-desktop-device-check-umber-finch/) that the developer behind the work, known as WJZ-P, started digging after losing two Claude accounts to bans in December. No ban has been publicly tied to the device check, according to Digital Trends.
+
+## What 136 Fields Cover
+
+The report lists machine and hardware IDs, security chip keys, the state of Microsoft Defender and BitLocker, Windows user names, loaded modules, network interfaces and listening ports. The code also looks for signs of virtual machines, debuggers and proxy tools. One proxy test was crude: anything listening on port 7890 got labeled as the proxy app Clash, even when it was a different program.
+
+It also counted key presses and mouse events in the Claude window for five seconds. It didn't record which keys were pressed or where the mouse was. The developers found no query for chat text, though The Next Web [notes](https://thenextweb.com/news/claude-desktop-hidden-device-check-umber-finch-anthropic) they couldn't decode every command.
+
+The 136 figure needs care. It comes from a lab run with some placeholder inputs, and the developers say it shows what the component can ask, not what Claude reported from anyone's computer. In [their technical notes](https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/docs/device-check-umber-finch-conclusions.md), they say their own live session did send a reply to Anthropic, with 20 plainly listed facts plus an encoded block they haven't matched to the 136 fields. Sulat, a tech site that did its own checks, [couldn't find a capture](https://news.sulat.com/2026/12/28/claude-desktop-device-check/) showing all 136 being sent.
+
+## Anthropic's Answer, and What It Skips
+
+Osmani wrote that the test "didn't read your chats and we've turned off the test." Anthropic will share more about how it works, he added, if it decides to make this part of its abuse prevention.
+
+In [a second post](https://x.com/addyosmani/status/2137377593381032216) he put some distance between himself and the feature: "I was not involved in the set of changes here being made, but did push for them to be turned off as soon as I learned about them today." He said he had asked that "we hold a higher bar in the future."
+
+His posts don't say how many accounts were in the test, what was collected from them, or how long the data is kept. The developers found no setting that lets a user switch the check off. Anthropic's [privacy policy](https://www.anthropic.com/legal/privacy) says it collects device type, operating system information and identifiers, and uses data to investigate fraud and abuse. It doesn't mention antivirus status, open ports, or keyboard and mouse activity.
+
+Nadim Kobeissi, director of the cryptography firm Symbolic Software, [called it](https://x.com/kaepora/status/2137397306257506549) "actual spyware" and told people to uninstall Claude. LiteLoaderCC was calmer and said its report was "not a panic piece."
+
+## Why Resellers Worry Anthropic
+
+Reselling is a real problem for AI companies and for the people who buy from resellers. In November, security firm Dragos found that several resellers on one inference marketplace [could view and keep customer prompts](/article/dragos-2-million-canary-prompts-ai-providers-breached) through ordinary logging. Fraud checks that look at a device are also easier to evade once the people being checked know what they measure, which is one argument for keeping them quiet.
+
+But this is the second time in six months that Anthropic has had to explain undisclosed detection code. In July, The Next Web [reported](https://thenextweb.com/news/alibaba-bans-claude-code-anthropic-tracking-chinese-users) that Claude Code had been checking for Chinese time zones and proxy addresses, and hiding the result in the text it sent to Anthropic. An engineer on that team called it an experiment launched in March, also aimed at unauthorized resellers. Alibaba told staff to stop using the tool.
+
+Developers give these apps a lot of access, and attackers know it. This month's AI Hulud campaign [planted files that made coding agents launch a credential stealer](/article/ai-hulud-345-github-repos-ai-coding-agents).
+
+## How to Check Your Copy
+
+Sulat found the file in the Mac, Windows and Linux builds of version 20.3155.1, dated December 24. It was missing from 19.39161.8, a patch to an older version uploaded on December 28, and Anthropic's Mac and Windows update lists now point to that patch. Sulat hadn't seen whether an app already on 20.3155.1 moves back to it.
+
+Having the file doesn't mean the check ran on your machine. It needed a sign-in and a key from Anthropic's server, and Osmani says only some accounts were in the test. Anthropic hasn't said how to find out if yours was one of them.
+
+## Sources
+
+- [LiteLoaderCC: What Does Claude Actually See?](https://github.com/LiteLoaderCC/claude-risk-control-report/blob/main/README.en.md)
+- [Addy Osmani on X: statement on the Claude Desktop test](https://x.com/addyosmani/status/2137276318526148657)
+- [Anthropic: Privacy Policy](https://www.anthropic.com/legal/privacy)
+- [The Next Web: Anthropic turns off a hidden Claude check that scanned some computers](https://thenextweb.com/news/claude-desktop-hidden-device-check-umber-finch-anthropic)
+- [Sulat: Anthropic turns off a hidden device check in Claude Desktop](https://news.sulat.com/2026/12/28/claude-desktop-device-check/)
+- [Digital Trends: Anthropic quietly spied on Claude Desktop accounts to hunt resellers](https://www.digitaltrends.com/computing/anthropic-quietly-spied-on-claude-desktop-accounts-to-hunt-resellers-and-now-its-in-damage-control-mode/)
