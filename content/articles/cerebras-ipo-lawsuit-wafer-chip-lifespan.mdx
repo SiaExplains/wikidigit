@@ -1,0 +1,68 @@
+---
+title: "Cerebras Nearly Doubled Its AI Hardware's Lifespan on Paper. Now an IPO Investor Is Suing."
+slug: "cerebras-ipo-lawsuit-wafer-chip-lifespan"
+date: "2026-12-26"
+author: "Siavash Ghanbari"
+authorSlug: "siavash-ghanbari"
+category: "Tech"
+tags: ["cerebras", "semiconductors", "ai-infrastructure", "ipo", "legal", "data-centers"]
+description: "An IPO investor is suing Cerebras, saying its giant AI chips wear out early. Draft filings gave the hardware 1.5 to 3 years. The version it sold on said 3 to 5."
+coverImage: "/images/articles/cerebras-ipo-lawsuit-wafer-chip-lifespan.png"
+featured: false
+draft: false
+faq:
+  - question: "Why is Cerebras being sued over its IPO?"
+    answer: "Investor Paul Rendeiro filed a proposed class action on December 22, 2026, in federal court in Northern California. He alleges the IPO documents overstated how long Cerebras' wafer-scale chips last, which made its gross margins look better. The claims have not been tested in court and no class has been certified."
+  - question: "How long do Cerebras chips last?"
+    answer: "It is disputed. Short seller Culper Research estimates 1.5 to 2.5 years. Cerebras says that is wrong, that TSMC qualifies the wafer for 10 years of continuous operation at 105°C, and that under 0.5% of deployed CS-3 wafers have been decommissioned since 2024."
+  - question: "Why did Cerebras change its useful-life estimate from 1.5-3 to 3-5 years?"
+    answer: "Cerebras says its equipment was first used mainly in R&D labs and replaced with each new chip generation. It says the longer estimate reflects production systems added for its cloud business. The lawsuit says the IPO documents did not explain the change."
+  - question: "How much power does a Cerebras CS-3 use when idle?"
+    answer: "A 2026 paper by researchers including Meta's Carole-Jean Wu and Harvard's David Brooks measured CS-3 idle power at 80% of its rated maximum, compared with 20% for Nvidia A100 and H100 GPUs."
+---
+
+Cerebras, the company that turns an entire silicon wafer into a single AI processor, was sued on December 22 by an investor who says its chips wear out far faster than its IPO documents suggested. The [complaint](https://storage.courtlistener.com/recap/gov.uscourts.cand.487718/gov.uscourts.cand.487718.1.0.pdf) points to a change in the paperwork: draft filings gave the company's computer equipment a useful life of 1.5 to 3 years, and the registration statement behind its $6.4 billion IPO in May gave it 3 to 5. Cerebras has already published an explanation for the change, and it says the wafers will outlast their economic life by many years.
+
+## The Number That Changed Before the IPO
+
+Paul Rendeiro filed the proposed class action in the Northern District of California against Cerebras, its executives and directors, and underwriters including Morgan Stanley, Citigroup and Barclays. He wants to represent everyone who bought shares in or traceable to the offering, which sold 34.5 million shares at $185 each.
+
+Useful life is an accounting estimate. A company spreads the cost of a machine over the years it expects to use it, so a longer estimate means a smaller expense each year and a higher margin. According to the complaint, Cerebras used 1.5 to 3 years in draft registration statements submitted between June 2024 and December 2025. The final version said 3 to 5, and the suit says the offering documents neither explained the switch nor showed what it did to the financial statements.
+
+The complaint calls the registration statement "negligently prepared." No class has been certified, and [Tom's Hardware reports](https://www.tomshardware.com/tech-industry/artificial-intelligence/worlds-largest-chip-is-wearing-out-far-faster-than-cerebras-told-investors-lawsuit-alleges-short-seller-pegs-real-lifespan-at-1-5-to-2-5-years-wafer-scale-system-measured-idling-at-80-percent-of-its-rated-power-versus-20-percent-for-nvidia-gpus) that Cerebras has no comment on the case on record.
+
+## Why a Chip This Big Can Crack
+
+Most processors are cut from a wafer by the dozen. Cerebras keeps the wafer whole, which gives its current chip up to 900,000 cores and a mechanical headache. Silicon and the circuit board under it expand at different rates as they warm up, and at this size the mismatch can bend or break the chip.
+
+The suit says Cerebras never fully solved that. It alleges the chips run continuous "dummy operations," busywork that stops them from cooling and fracturing, and that this keeps power draw near its peak and speeds up wear. It also says the connector material Cerebras described as its own development was bought off the shelf.
+
+Much of this comes from an October 28 report by Culper Research, a short seller that profits if Cerebras stock falls. Culper put the hardware's real lifespan at 1.5 to 2.5 years. Tom's Hardware notes that the estimate rests on Culper's own modeling and unnamed customers.
+
+One related measurement comes from elsewhere. A [paper from April](https://arxiv.org/html/2604.10852v1) by researchers including Meta's Carole-Jean Wu and Harvard's David Brooks found that Cerebras' CS-3 system idles at 80% of its rated power, against 20% for Nvidia's A100 and H100. The paper doesn't say the chips wear out early. It also found that the CS-3 matches a 32-GPU H100 cluster on energy per token once it is busy 34% of the time.
+
+## What Cerebras Says About Wafer Life
+
+Cerebras [answered Culper in November](https://cerebras.ai/blog/what-it-took-to-build-wafer-scale-and-why-it-lasts), before the lawsuit. It says TSMC qualifies the wafer for 10 years of continuous operation at 105°C, while its deployed CS-3 chips average under 65°C and never exceed 85°C. By its math, a wafer held at 85°C around the clock would take 33 years to fail from heat.
+
+The company confirms that dummy operations exist and describes them as one of several tools for smoothing sudden power swings. It says it keeps wafers at a steady temperature on purpose, and that Culper wrongly took steady to mean hot. On the connector, it says it has "never shipped a single system" using the product Culper named.
+
+Its strongest figure comes from the field: less than half of one percent of deployed CS-3 wafers have been decommissioned since the system was introduced in 2024. Cerebras didn't say how many are running or how old they are, and a system introduced in 2024 can't have a five-year track record yet.
+
+As for the accounting, Cerebras says its early equipment sat mainly in R&D labs, where engineers moved to a new chip generation about every two years. It then built a cloud business and began owning production systems, so it moved to 3 to 5 years. The company says most cloud providers use 5 to 6 years for AI equipment and that KPMG reviews its estimates in the annual audit. Its post gives the original range as 1 to 3 years, slightly different from the 1.5 to 3 in the complaint.
+
+## The Depreciation Question Reaches Past Cerebras
+
+Anyone who buys AI hardware has to guess how long it will earn money, and that guess feeds straight into reported profit. Investors were already asking a version of the question in October, when [CoreWeave's debt-funded GPU business set off a selloff](/article/coreweave-ai-debt-selloff-nasdaq-worst-week). It matters more to a company with an unusual chip, because there is less history to check the estimate against. Cerebras concedes in its post that "there are not decades of data available."
+
+Going public also exposes a chip startup's assumptions to this kind of challenge. Rival [Tenstorrent raised $1.5 billion privately](/article/tenstorrent-1-5-billion-series-e-keller-independent) in October after takeover talks with Intel and Qualcomm. Cerebras shares have had a rough run since their debut: the complaint says they closed as low as $81.71 on November 5, more than 55% below the offering price.
+
+Investors have until February 22, 2027, to ask to lead the case. The figures that would help settle the argument are how many CS-3 systems are in service, how old they are and how many have failed. So far Cerebras has published a decommissioning rate without the fleet size behind it.
+
+## Sources
+
+- [Rendeiro v. Cerebras Systems Inc., complaint, N.D. Cal., case 3:26-cv-16800](https://storage.courtlistener.com/recap/gov.uscourts.cand.487718/gov.uscourts.cand.487718.1.0.pdf)
+- [Cerebras: What It Took to Build Wafer-Scale, and Why It Lasts](https://cerebras.ai/blog/what-it-took-to-build-wafer-scale-and-why-it-lasts)
+- [Bloomberg Law: Cerebras Misled on Engineering Feat, Boosted Metrics, Suit Says](https://news.bloomberglaw.com/securities-law/cerebras-misled-on-engineering-feat-boosted-metrics-suit-says)
+- [Tom's Hardware: World's largest AI chip is wearing out far faster than Cerebras told investors, lawsuit alleges](https://www.tomshardware.com/tech-industry/artificial-intelligence/worlds-largest-chip-is-wearing-out-far-faster-than-cerebras-told-investors-lawsuit-alleges-short-seller-pegs-real-lifespan-at-1-5-to-2-5-years-wafer-scale-system-measured-idling-at-80-percent-of-its-rated-power-versus-20-percent-for-nvidia-gpus)
+- [arXiv: The xPU-athalon: Quantifying the Competition of AI Acceleration](https://arxiv.org/html/2604.10852v1)

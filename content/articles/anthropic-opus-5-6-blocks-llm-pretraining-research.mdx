@@ -1,0 +1,71 @@
+---
+title: "Claude Opus 5.6 Blocks LLM Pretraining Research. Anthropic's Internal Models Don't."
+slug: "anthropic-opus-5-6-blocks-llm-pretraining-research"
+date: "2026-12-23"
+author: "Siavash Ghanbari"
+authorSlug: "siavash-ghanbari"
+category: "AI"
+tags: ["anthropic", "claude", "opus-5-6", "hugging-face", "ai-safety", "research", "ai"]
+description: "Anthropic's Claude Opus 5.6 reroutes LLM pretraining research to Opus 5.5. Its own internal models have no such limit, and Hugging Face's CEO is objecting."
+coverImage: "/images/articles/anthropic-opus-5-6-blocks-llm-pretraining-research.png"
+featured: false
+draft: false
+faq:
+  - question: "Does Claude Opus 5.6 refuse to help with AI model training?"
+    answer: "Partly. Opus 5.6 has a classifier that blocks research on pretraining large language models: pretraining data, tokenizers, architectures, optimizers and scaling. Anthropic says coding and machine-learning work on models other than LLMs, such as financial models, recommendation systems and fraud prevention tools, isn't targeted."
+  - question: "What happens when Opus 5.6 blocks a pretraining request?"
+    answer: "The request is rerouted to Claude Opus 5.5, and Anthropic says users see a notice when Opus 5.5 takes over the conversation. Anthropic estimates the classifier triggers in fewer than 0.1% of sessions. In the Claude apps the fallback is automatic, and API developers can opt in to it."
+  - question: "Does Claude Sonnet 5.6 have the same pretraining block?"
+    answer: "No. Anthropic's launch post says Sonnet 5.6, which it describes as less capable at AI research, does not have this classifier. Sonnet 5.6 does have other safeguards, and biology requests blocked on it are redirected to Sonnet 5.5."
+  - question: "How much do Claude Opus 5.6 and Sonnet 5.6 cost?"
+    answer: "Prices are unchanged from Opus 5.5 and Sonnet 5.5. 9to5Mac reports $4 per million input tokens and $20 per million output tokens for Opus 5.6, and $2 and $10 for Sonnet 5.6. Opus 5.6 is on all paid Claude plans, and Sonnet 5.6 is the new default on the Free plan."
+---
+
+Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6 on Monday, December 21, at the same prices as the models they replace, and [Opus 5.6 ships with a new classifier](https://www.anthropic.com/news/claude-opus-5-6-and-sonnet-5-6) that blocks research on pretraining large language models. Requests that trip it are rerouted to the older Opus 5.5. The block doesn't apply inside Anthropic. In a [December 18 post](https://www.anthropic.com/news/expanding-safeguards-ai-research) announcing the block, co-founder and Responsible Scaling Officer Sam McCandlish wrote, "Our internal research models do not have these limits."
+
+## What Opus 5.6 Reroutes to Opus 5.5
+
+The launch post says the classifier triggers on work involving "pretraining data, tokenizers, architectures, optimizers, and scaling." Anthropic estimates that is fewer than 0.1% of sessions. When it fires, the request goes to Opus 5.5 and the user sees a notice that the older model has taken over.
+
+McCandlish's post adds the scope. The blocks apply "at all model sizes" and "to all users by default." In Anthropic's apps the fallback is automatic, and API developers can opt in to it. Coding and machine-learning work on models other than LLMs isn't targeted, and the post gives financial models, recommendation systems and fraud prevention tools as examples. It also says most reinforcement learning and kernel work won't be blocked, although a diagram in the launch post says kernel development for certain nonstandard chips is flagged.
+
+Sonnet 5.6 doesn't have the classifier. Anthropic describes it as "less capable at AI research."
+
+McCandlish concedes the filter will misfire: "the blocks won't be perfect and may flag some work we didn't mean to block." He also writes that with a safeguard introduced in June, "triggering the safeguard invisibly was the wrong choice," and says the new blocks will be visible. WikiDigit covered an earlier Anthropic classifier in July, when it [rerouted debugging work on Fable 5](/article/fable-5-returns-safety-classifier-coding-drop).
+
+## Anthropic's Three Reasons
+
+The December 18 post lists three risks in its own words: "Dangerous models could spread," "Progress could outpace human control," and "China could catch up."
+
+McCandlish wrote that he expects the approach "to be unpopular" and that it has already frustrated some customers. He also raised the objection himself: people might reasonably say Anthropic is keeping a capability for itself.
+
+Opus 5.6 restricts other areas too. Biology requests blocked on it are redirected to Opus 5. Some queries on cryptography, number theory, complexity theory and quantum algorithms go to Opus 5.5, because, Anthropic writes, "a single successful jailbreak could compromise privacy across the internet." Earlier this month OpenAI and Anthropic said unreleased models had [found weaknesses in the math behind internet encryption](/article/openai-anthropic-ai-encryption-flaws-wont-say-which). On all of these, Anthropic says it "would rather start too strict" and narrow the safeguards as false positives come down.
+
+## Hugging Face's CEO Calls It a "Very Bad Decision"
+
+Clément Delangue, co-founder and CEO of Hugging Face, objected in public. [Replying to McCandlish on X](https://x.com/ClementDelangue/status/2134178008927748568), he called the block a "very bad decision that makes the world much more unsafe." He argued that it concentrates power and capabilities in fewer hands, and that it hurts legitimate research and businesses while bad actors get around the safeguards anyway. The reply showed about 1.2 million views and 32,000 likes when we checked on December 23. [The Hacker News](https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html) reported that the restrictions "sparked criticism in the AI community."
+
+Anthropic answered in the launch post. "We have received criticism for this decision since we announced it last week," it says. The company still believes blocking outside pretraining research "is the right thing to do," but it is "sympathetic to the specific criticism that AI R&D within Anthropic should also have limits."
+
+Anthropic points to two limits it has put on itself. It [delayed its own next major pretraining run by at least six weeks](/article/anthropic-delays-next-model-stock-up-16-percent). And on the same day as the launch it published the results of a [14-day internal waiting period](https://www.anthropic.com/news/piloting-a-speed-limit) on a new model it calls Model 8, during which staff could use the model for safety work but not for capabilities research. Anthropic's preliminary estimate is that 0.3% of Model 8's usage went to capabilities work in that window, against roughly 12% for the previous model in its first 14 days. The launch post adds: "AI R&D should be slowed both inside and outside frontier AI companies."
+
+The internal limit is a 14-day pilot, while the external block applies to every Opus 5.6 user by default.
+
+## What the Rest of the Release Looks Like
+
+[9to5Mac reports](https://9to5mac.com/2026/12/21/claude-opus-5-6-sonnet-5-6/) the prices as $4 per million input tokens and $20 per million output tokens for Opus 5.6, and $2 and $10 for Sonnet 5.6. Opus 5.6 is available on all paid Claude plans. Sonnet 5.6 is the new default on the Free plan.
+
+On Anthropic's benchmark table, Opus 5.6 scores 57.6% on FrontierCode 2.0, up from 47.3% for Opus 5.5. Sonnet 5.6 scores 52.1%, which also beats Opus 5.5. On Terminal-Bench 4.1, Opus went from 69.2% to 73.0%, while Sonnet slipped from 68.8% to 67.9%. The Hacker News notes that Opus 5.6 leads Artificial Analysis' Intelligence Index with a score of 65, ahead of GPT-6.3 Astra and Gemini 4 Neon.
+
+Anthropic says it held back the general release of Opus 5.6 to strengthen its protections. It has determined that, without safeguards, the model meets the CB-2 biological-risk threshold in its Responsible Scaling Policy. Paid customers on eligible plans get up to twice their usual usage limits from December 21 to January 3.
+
+The "fewer than 0.1% of sessions" figure is Anthropic's own estimate. The coverage we read has no independent measurement of how often the pretraining classifier fires, or how often it catches work it wasn't meant to.
+
+## Sources
+
+- [Anthropic: Introducing Claude Opus 5.6 and Claude Sonnet 5.6](https://www.anthropic.com/news/claude-opus-5-6-and-sonnet-5-6)
+- [Anthropic: Expanding our safeguards on AI research (Sam McCandlish)](https://www.anthropic.com/news/expanding-safeguards-ai-research)
+- [Anthropic: Piloting a speed limit on AI self-improvement](https://www.anthropic.com/news/piloting-a-speed-limit)
+- [The Hacker News: Anthropic and OpenAI Launch New AI Models With Stronger Offensive Cyber Capabilities](https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html)
+- [9to5Mac: Anthropic upgrades Claude with new Opus 5.6 and Sonnet 5.6 models](https://9to5mac.com/2026/12/21/claude-opus-5-6-sonnet-5-6/)
+- [Clément Delangue on X](https://x.com/ClementDelangue/status/2134178008927748568)
