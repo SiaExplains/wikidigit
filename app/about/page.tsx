@@ -32,7 +32,9 @@ export default function AboutPage() {
         <h2>How We Use AI</h2>
         <p>
           We use AI tools to help research and draft articles. A person on our team reviews and
-          approves every post before it is published; nothing goes live automatically. Our
+          approves every post before it is published. The one exception is our posts about
+          Lifous, a product one of us runs: they are written from Lifous&apos;s own documentation,
+          labelled with a disclosure and published automatically. Our
           standard is that factual claims are checked against primary sources (company
           announcements, filings, documentation, research papers) and linked in the article.
           Some of our older articles don&apos;t meet that standard yet, and we are adding sources

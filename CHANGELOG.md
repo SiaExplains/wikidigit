@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.3 — 2026-12-28
+
+### Changed
+- About and Editorial Standards now say that posts about Lifous are the one exception to review before publication: they are written with AI from Lifous's own documentation, carry a disclosure and are published automatically after automated checks. Every other article is still approved by a person first.
+
 ## 0.9.2 — 2026-12-06
 
 ### Changed
