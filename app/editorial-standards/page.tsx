@@ -68,12 +68,19 @@ export default function EditorialStandardsPage() {
         <p>
           We use AI tools to help with research and first drafts. AI output is treated as a draft,
           never as a source: every factual claim must trace back to a source we can link. A person
-          on our team reviews and approves every article before it is published. Nothing is
-          published automatically.
+          on our team reviews and approves every article before it is published, with one
+          exception.
+        </p>
+        <p>
+          The exception is our regular posts about Lifous, a product founded and run by a member
+          of our team. They are written with AI from Lifous&apos;s own documentation and release
+          notes, carry a disclosure at the top, and are published automatically once automated
+          checks pass, without a person approving each one first. Mistakes in them are corrected
+          like any other (see <a href="#corrections">Corrections</a>).
         </p>
 
         <h2 id="review">Review before publication</h2>
-        <p>Before an article goes live, we check:</p>
+        <p>Before an article that a person approves goes live, we check:</p>
         <ul>
           <li>names, dates, numbers, and quotes against the linked sources;</li>
           <li>that the headline and summary match what the article actually says;</li>
