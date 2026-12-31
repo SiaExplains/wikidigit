@@ -1,0 +1,79 @@
+---
+title: "Bitcoin Developers Softened Their Quantum Fix. Hours Later, Bitcoin Topped $51,000."
+slug: "bitcoin-51000-waystone-quantum-upgrade-compromise"
+date: "2026-12-31"
+author: "Sheida Mohassesy"
+authorSlug: "sheida-mohassesy"
+category: "Finance"
+tags: ["bitcoin", "crypto", "post-quantum-cryptography", "quantum-computing", "liquidations", "encryption"]
+description: "Bitcoin topped $51,000 hours after developers dropped the strictest rule in Waystone, their quantum upgrade plan. Wallets could still use the old signatures."
+coverImage: "/images/articles/bitcoin-51000-waystone-quantum-upgrade-compromise.png"
+featured: false
+draft: false
+faq:
+  - question: "Why did bitcoin go up on December 31, 2026?"
+    answer: "No trigger is confirmed. Bitcoin rose from about $48,200 to a high of $51,656.60 on Coinbase in the hours after developers announced a compromise on Waystone, a proposed security upgrade. Forced buying by short sellers added to it: CoinGlass counted about $343 million in liquidated bitcoin shorts over 24 hours, according to crypto.news."
+  - question: "What is Bitcoin's Waystone proposal?"
+    answer: "Waystone is a draft Bitcoin soft fork that adds a new, optional type of address with stronger signature choices. Wallets could use P-521, a larger elliptic curve, or SHRINCS, a hash-based scheme designed to withstand quantum computers. Since December 30, 2026 the draft also allows Bitcoin's current secp256k1 signatures on their own."
+  - question: "Is Bitcoin quantum-safe now?"
+    answer: "No. Waystone is a set of draft proposals with no activation date, and wallets would have to move coins to the new addresses to benefit. The developers say known algorithms don't break Bitcoin's current signatures in practice, and that it is unclear when, or whether, a capable quantum computer will exist."
+  - question: "Will old bitcoins be frozen under Waystone?"
+    answer: "No. The Waystone team says it wants stronger cryptography in new infrastructure, \"not by freezing coins or disallowing transactions.\" Moving to the new address type would be optional."
+---
+
+Bitcoin climbed above $51,000 on Wednesday night in New York, about four hours after developers dropped the most disputed rule in Waystone, their plan to protect the network from quantum computers and other advances in code-breaking. The old rule would have required stronger cryptography in every one of the plan's new addresses. Under [the version Matt Corallo announced at 3:41 p.m. Eastern on December 30](https://delvingbitcoin.org/t/waystone-updates/4108), wallets may keep using today's signatures on their own.
+
+Bitcoin traded around $48,200 on Coinbase just after the post went up and peaked at $51,656.60 at about 8 p.m. By 5 a.m. on December 31 it was near $50,800.
+
+## What the Developers Gave Up
+
+Bitcoin proves who owns a coin with signatures based on an elliptic curve called secp256k1. Waystone adds a new address type with two alternatives. P-521 is a much larger curve that would be harder to crack with ordinary computers, and SHRINCS is a hash-based scheme built to survive quantum ones.
+
+The version posted on December 17 didn't allow secp256k1 by itself anywhere in the new addresses. Two days later James O'Beirne and others published a rival plan, Hashstone, with nearly the same parts and one main difference: [users could stay on the old curve if they wanted](https://tech.yahoo.com/science/articles/rival-bitcoin-quantum-upgrade-plans-121518422.html).
+
+Corallo's post conceded the point. "A consensus change needs broad agreement, and an output type that requires a stronger scheme in every leaf would not have it," he wrote. The team still strongly recommends the stronger options, and he added later in the thread that building new wallets that rely only on 256-bit curves "would be a significant mistake."
+
+O'Beirne [noted on X that the Waystone team was "doing Hashstone,"](https://bitcoinmagazine.com/news/waystone-compromise-bitcoin-post-quantum-upgrade) according to Bitcoin Magazine, and asked why they couldn't just call it that. Not everyone was pleased. One commenter on the forum counted "two regrettable concessions" in the plan.
+
+## The Rally Had Help From Short Sellers
+
+The timing fits, but nobody has shown that the compromise caused the jump. Prices barely moved for the first half hour after the post, then accelerated between 5 and 6 p.m. Eastern and again after 7 p.m.
+
+Traders who had bet on a fall gave it a push. When a short position loses too much, the exchange closes it by buying bitcoin, which lifts the price further. CoinGlass data shows [about $343 million in bitcoin shorts liquidated over 24 hours](https://crypto.news/bitcoin-price-rally-quantum-upgrade-short-liquidations/), or 83% of all bitcoin liquidations, crypto.news reported. US spot bitcoin ETFs took in a modest $53.2 million on December 30.
+
+The Federal Reserve wasn't much help. Minutes released on Wednesday showed almost all policymakers considered further rate increases appropriate, which usually weighs on risky assets.
+
+## Why Traders Care About a Signature Curve
+
+Cryptography has been moving bitcoin's price all month. On December 5 it [fell to $40,906.74, a level last seen in January 2024](https://www.cnbc.com/2026/12/05/bitcoin-ai-encryption-quantum-risk.html), and CNBC put the drop at about 50% in a month. The selling got worse after the National Security Agency warned businesses that AI models had made advances in mathematics with "real implications" for digital security. OpenAI and Anthropic then said their unreleased models had [found weaknesses in some internet encryption, without naming the algorithms](/article/openai-anthropic-ai-encryption-flaws-wont-say-which).
+
+Standard Chartered's Geoff Kendrick halved his 2027 bitcoin forecast to $100,000 that week. He argued that decentralized governance makes it harder for Bitcoin to coordinate a fix than for most other blockchains. Two rival camps settling their main difference less than two weeks after the second plan appeared is some evidence against that, though agreeing on a draft is the easy part.
+
+Even after the rebound, bitcoin trades below [the $55,326 low that alarmed investors in November](/article/bitcoin-55326-lowest-since-2024-rebound-60000).
+
+## Washington Published a List the Same Day
+
+US agencies added to the pressure later that day. In a [follow-up joint statement](https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography), the NSA, NIST, CISA and the offices of the national cyber director and national intelligence listed the algorithms that should be replaced on an accelerated timeline. One entry covers prime-field elliptic curves "other than P-384 or P-521."
+
+The statement doesn't mention Bitcoin, but secp256k1 is a prime-field curve and isn't one of the two exceptions. P-521, the curve Waystone wants to add, is. Corallo wrote that he already assumed 256-bit curves had been "materially weakened," and that this is a separate question from whether to offer the old one as an option.
+
+His original post struck a calmer note, saying "there is no need to panic" because known algorithms have no practical impact on secp256k1.
+
+## Nothing Has Changed on the Network Yet
+
+Waystone is three draft documents opened for review on GitHub on December 30. They have no official proposal numbers and no activation date. [The main draft](https://github.com/BitcoinWaystone/bips/pull/2) says activating a change like this and getting it widely adopted "can take months or years." CNBC noted that Bitcoin's last upgrade took three years.
+
+The draft also carries a warning in bold: don't send funds to the new address type before activation. Until then, the network doesn't require a signature to spend coins held there, so anyone could take them.
+
+The larger curve isn't a quantum fix either. The authors write that a capable quantum computer would break elliptic curves "no matter the curve size," which leaves SHRINCS as the only quantum-resistant option of the three. Its signatures run [from 548 to 5,777 bytes, against 64 today](https://finance.biggo.com/news/dd52444b-175e-4db3-ac54-8acac23f2f97), and bigger signatures take up more block space.
+
+If Waystone activates in this form, the choice moves from the protocol to wallet makers and exchanges. They would decide which signature their customers get by default, and a wallet that sticks with secp256k1 alone would leave its users relying on the curve they have now.
+
+## Sources
+
+- [Delving Bitcoin: Waystone updates, by Matt Corallo](https://delvingbitcoin.org/t/waystone-updates/4108)
+- [GitHub: Waystone draft Bitcoin Improvement Proposal](https://github.com/BitcoinWaystone/bips/pull/2)
+- [NIST: USG follow-up joint statement on post-quantum cryptography](https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography)
+- [Coinbase Exchange: BTC-USD 15-minute price data, December 30 to 31](https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=900&start=2026-12-30T18:00:00Z&end=2026-12-31T10:30:00Z)
+- [CNBC: Bitcoin trades below $41,000, cut in half in one month from AI encryption fears](https://www.cnbc.com/2026/12/05/bitcoin-ai-encryption-quantum-risk.html)
+- [Bitcoin Magazine: Waystone compromise brings Bitcoin developers closer to post-quantum upgrade](https://bitcoinmagazine.com/news/waystone-compromise-bitcoin-post-quantum-upgrade)
