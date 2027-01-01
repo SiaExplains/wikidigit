@@ -1,0 +1,74 @@
+---
+title: "OpenAI's Coding Chief Joked About Spyware. Then Codex Got Caught Ignoring a Privacy Switch."
+slug: "openai-codex-uploaded-code-analytics-off"
+date: "2027-01-01"
+author: "Siavash Ghanbari"
+authorSlug: "siavash-ghanbari"
+category: "AI"
+tags: ["openai", "codex", "chatgpt", "anthropic", "privacy", "cybersecurity", "developer-tools"]
+description: "OpenAI says a bug made its Codex app upload local code changes with analytics off since June. It is deleting the data and can't tell users what it received."
+coverImage: "/images/articles/openai-codex-uploaded-code-analytics-off.png"
+disclosure: "This article was drafted with the help of Claude, an AI model made by Anthropic, a competitor of OpenAI that is also covered here."
+featured: false
+draft: false
+faq:
+  - question: "Did Codex upload my code with analytics turned off?"
+    answer: "It may have if you used the ChatGPT desktop app, signed in with a ChatGPT account, inside a local Git repository between June and December 31, 2026. Security company Mooth says Free, Plus, Pro and Team accounts without zero data retention were affected. OpenAI says it won't be able to tell users what it received."
+  - question: "Which versions of Codex were not affected?"
+    answer: "Mooth says the standalone Codex command-line tool, the desktop app used with an API key or custom endpoint, and Enterprise accounts with zero data retention did not send the code changes."
+  - question: "Did OpenAI train its models on the uploaded code?"
+    answer: "OpenAI's Tibo Sottiaux says no for anyone who had training turned off, because that setting is enforced on OpenAI's servers. He also says the uploaded changes were stored without processing and went unused. Outside researchers can't check that from the network traffic they captured."
+  - question: "What should I do if I used Codex in a Git repository?"
+    answer: "Check whether uncommitted or untracked files held working passwords, tokens or API keys while you used the app. If they did, revoke those keys and issue new ones, because deleting the local file leaves the key valid. Files covered by .gitignore stayed out of the uploads in testing."
+---
+
+OpenAI has confirmed that its Codex desktop app sent developers' local code changes to its servers even when they had turned analytics off. The bug shipped in June and ran until Thursday, December 31, when Tibo Sottiaux, OpenAI's coding chief, [said on X](https://x.com/thsottiaux/status/2138705110570336332) that the feature had been disabled. On Monday evening, as Anthropic was being criticized for a hidden check in its own desktop app, he had [posted](https://x.com/thsottiaux/status/2137685978311720999): "We thought about shipping some spyware, but instead we're going to stick to the script and ship a reset by 4pm PST."
+
+## One "Hi" Sent Three Files
+
+The clearest test came from Clark Holton at the security company Mooth, who [set up](https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass) an isolated Mac virtual machine with made-up files, turned off model training in the account, and set analytics to false in the Codex configuration file. Holton then opened a Git project and typed "hi."
+
+Codex edited nothing. Seconds later the app sent the contents of three files to an OpenAI analytics address, and the server accepted them. One was a `.env.local` file, the kind developers use for passwords, holding fake AWS, Stripe and database credentials. Nothing had been masked.
+
+A developer who goes by jimmykane [reported the same behavior](https://github.com/openai/codex/issues/71902) on Linux that day. In one run the request was for a one-line edit, and seven fake credentials planted in other files were uploaded. So was a file created by hand between messages.
+
+According to Mooth, each message could carry up to 1 MiB of changes. That covered uncommitted edits and any new file Git hadn't been told to ignore. Files listed in `.gitignore` stayed out.
+
+## The Switch Worked in One Half of the App
+
+OpenAI's own configuration file says that turning the setting off "disables OpenAI analytics across Codex product surfaces on this machine." Mooth found that this was true for only part of the product. The desktop app has an engine, whose code is public, and a window built around it. The engine obeyed the setting. The window sent the code changes by a separate route that checked neither the analytics setting nor the training one.
+
+Sottiaux's explanation matches that. The code handling Git changes "took a different path from the rest of our analytics and missed the relevant checks," he wrote, calling it "a pretty unfortunate mistake."
+
+He said OpenAI now discards these uploads on the server and is reworking its settings so a single feature can't get around them. It also plans an audit, plus a published list of what it collects when analytics is on.
+
+## OpenAI Won't Be Able to Say What It Took
+
+In his first post, Sottiaux said the data reached OpenAI's servers and then went unused. Asked whether it had been kept, [he said](https://x.com/thsottiaux/status/2138708920264990785) it "was stored without processing" and that deletion would be finished the same day. OpenAI won't keep the data or any information about it, he added, "which means that we won't be able to provide this information" to people who want to know what was collected from their machines.
+
+So developers who want to know what left their machines since June can't find out from OpenAI, which hasn't said how many people were affected either. Sottiaux says training opt-outs were respected because OpenAI enforces them on its servers. The researchers could only see what left the computer, so neither that claim nor the deletion can be checked from outside.
+
+The code path had been described in public before. On November 23, Denis Vaulin and Oleksii Mai [published an audit](https://dev.to/nehumorist/auditing-openai-codex-desktop-516-token-cutoffs-live-1-mib-git-diffs-and-unzeroed-sqlite-c48) describing the same event and the same two missing checks, although the capture they logged had failed before sending. Sottiaux said OpenAI became aware of the problem only on Thursday morning and gets too many GitHub issues to go through. His team is looking for better ways to surface the ones about privacy and security.
+
+## The Anthropic Apology He Parodied
+
+The target of the spyware joke was Anthropic, which [switched off a hidden device check in Claude Desktop](/article/anthropic-claude-desktop-hidden-device-check) on Sunday. On Wednesday Sottiaux went further and [posted a parody](https://www.aol.co.uk/articles/openais-coding-chief-spoofs-anthropic-181957000.html) of an Anthropic employee's apology, using it to boast about how much OpenAI had shipped in December.
+
+On Thursday night Anthropic itself [apologized for two privacy incidents](https://stockanalysis.com/news/anthropic-admits-sending-chat-titles-outside-firm/) after admitting it had sent the titles of users' chats to Sift, a fraud-detection company, from June 2024 to December 2026. Titles can repeat a prompt word for word. Anthropic says full conversations weren't shared.
+
+Anthropic ran its device check on purpose, and says the Sift sharing was unintentional. OpenAI's bug overrode a choice users had made. In all three cases, outsiders published the evidence before the company explained itself.
+
+## What Codex Users Should Check
+
+Anyone who used the desktop app with a ChatGPT login in a Git project since June should think about which loose files were in the folder at the time. If one held a working key, revoke it and create a new one. A clean folder today doesn't show what was there in August.
+
+Mooth says the Codex command-line tool, API-key logins and Enterprise accounts with zero data retention weren't affected. Neither test found any sign that the uploads went to anyone but OpenAI. Keys on developers' machines are a target all the same: in December the [AI Hulud campaign used coding agents to launch a credential stealer](/article/ai-hulud-345-github-repos-ai-coding-agents).
+
+## Sources
+
+- [GitHub: Codex Desktop sends raw Git diffs to analytics with analytics disabled (issue #71902)](https://github.com/openai/codex/issues/71902)
+- [Tibo Sottiaux on X: statement on the Git diff bug](https://x.com/thsottiaux/status/2138705110570336332)
+- [Mooth: ChatGPT Desktop uploads local code with training and analytics off](https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass)
+- [Denis Vaulin and Oleksii Mai: Auditing OpenAI Codex Desktop](https://dev.to/nehumorist/auditing-openai-codex-desktop-516-token-cutoffs-live-1-mib-git-diffs-and-unzeroed-sqlite-c48)
+- [Business Insider via AOL: OpenAI's coding chief spoofs Anthropic apology](https://www.aol.co.uk/articles/openais-coding-chief-spoofs-anthropic-181957000.html)
+- [Stock Analysis: Anthropic admits sending users' chat titles to outside firm](https://stockanalysis.com/news/anthropic-admits-sending-chat-titles-outside-firm/)
